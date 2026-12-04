@@ -118,12 +118,12 @@ settings () {
 	echo -e "Do you want to copy all commands to \033[1m/home/$USER/.config/cheatsheetcommands\033[0m ?"
 	echo "If you later delete this file, the default builtin list and order will be used."
 	echo ""
-	read -n 1 -s -r -p "Press c to copy defaults to file, e to edit with micro, d to delete the file, any other key cancels." REPLY2;
+	read -n 1 -s -r -p "Press c to copy defaults to file (it will be overwritten so backup your changes), e to edit with micro, d to delete the file, any other key cancels." REPLY2;
 	echo ""
 	echo ""
-	if [[ $REPLY2 == "c" ]]; then printf '%s\n' "${OPTIONS[@]}" > "$customcmds"; echo "File saved!"; fi
-	if [[ $REPLY2 == "e" ]]; then micro "$customcmds"; echo "File edited, restart for the changes to take effect"; fi
-	if [[ $REPLY2 == "d" ]]; then rm -f "$customcmds" && echo "File deleted!" || echo "File not found"; fi
+	if [[ $REPLY2 == "c" ]]; then printf '%s\n' "${OPTIONS[@]}" > "$customcmds"; echo "File saved, filled with defaults!"; fi
+	if [[ $REPLY2 == "e" ]]; then micro "$customcmds"; echo "File edited, restart for the changes to take effect!"; fi
+	if [[ $REPLY2 == "d" ]]; then rm -f "$customcmds" && echo "File deleted or not found!" || echo "Error ocurred!"; fi
 	echo ""
 	echo ""
 	# clear
