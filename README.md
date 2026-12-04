@@ -19,3 +19,4 @@ Hint: if you decide to use a launcher on the panel to run the menu, and you use 
 <code>xfce4-terminal --maximize --title=Cheatsheet --hide-menubar --hide-toolbar -e "/home/teo/.local/bin/menu.sh"<code/>
 
 p.s. Using mouse to click Run button after selecting items leads to artifacts sometimes, repeat the action and it will work or use Enter to run after selecting item. Also, the safest "anykey" is the spacebar - do not use Enter or arrows as it will be remembered for the next command!
+p.p.s. the latest version uses mapfile for the customization of the menu, introduced in bash 4 in 2009. If that is a problem and you have older version, comment that line.
