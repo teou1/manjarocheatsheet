@@ -4,7 +4,7 @@
 # https://github.com/teou1/manjarocheatsheet
 # https://forum.manjaro.org/t/my-manjaro-cheatsheet-in-a-menu-form/145943
 # For the referenced external scripts check my other topics in the manjaro forum.
-VERSION=04.12.2026
+VERSION=05.12.2026
 # Changelog: see github
 #
 # NOTE: if your display language is not English, prepend every command 
@@ -87,7 +87,7 @@ OPTIONS=(
 "systemctl start --user spotlight.service" "Spotlight background refresh" # requires the extra script, see https://forum.manjaro.org/t/spotlight-wallpaper-changer-for-xfce/181665
 "xfce4-terminal --hold -e \"journalctl -t spotlight --no-pager\"" "Spotlight background info" # requires the extra script, see above or https://github.com/teou1/spotlight-xfce/
 "sudo conservation_mode.sh 0" "Temporary disable Ideapad battery conservation mode" # pamac build conservation_mode
-"===========================                                                                                              ; clear; echo -e \"This is just a separator, did you expect it to do something?\"; sleep 3; echo -e \"\\n\\nOK, since you are patient...\"; sleep 2; echo -e \"\\n\\nTux says hello! \"; sleep 2; clear; tux " "                                                                                                                                                                                                                                                                                                                                                    " # this shitty padding of spaces is just to control the column widths since they are guessed automagically. 1 character os offset with 10 spaces
+"===========================                                                                                              ; clear; echo -e \"This is just a separator, did you expect it to do something?\"; sleep 3; echo -e \"\\n\\nOK, since you are patient...\"; sleep 2; echo -e \"\\n\\nTux says hello! \"; sleep 2; clear; tux " "                                                                                                                                                                                                                                                                                                                                                    " # this shitty padding of spaces is just to control the column widths since they are guessed automagically. 1 character is offset with 10 spaces
 "Manjaro cheatsheet settings                                                                                              ; clear; settings" " "
 )
 
@@ -104,6 +104,7 @@ customcmds="/home/$USER/.config/cheatsheetcommands"
 
 settings () {
 	echo "Manjaro cheatsheet by Teo source - https://github.com/teou1/manjarocheatsheet"
+	echo ""
 	echo -e "You will be notified for updates in the titlebar, if you have \033[1mcurl\033[0m and \033[1mjq\033[0m."
 	echo ""
 	echo "Currently there is only one setting :) - customization of the command list."
@@ -118,13 +119,15 @@ settings () {
 	echo -e "Do you want to copy all commands to \033[1m/home/$USER/.config/cheatsheetcommands\033[0m ?"
 	echo "If you later delete this file, the default builtin list and order will be used."
 	echo ""
-	read -n 1 -s -r -p "Press c to copy defaults to file (it will be overwritten so backup your changes), e to edit with micro, d to delete the file, any other key cancels." REPLY2;
-	echo ""
+	echo -e "Press \033[1mc\033[0m to copy defaults to file (it will be overwritten so backup your changes)"
+	echo -e "press \033[1me\033[0m to edit the file with the micro or nano editor,"
+	echo -e "press \033[1md\033[0m to delete the custom file and use defaults, any other key cancels:"
+	read -n 1 -s -r -p "" REPLY2;
 	echo ""
 	if [[ $REPLY2 == "c" ]]; then printf '%s\n' "${OPTIONS[@]}" > "$customcmds"; echo "File saved, filled with defaults!"; fi
-	if [[ $REPLY2 == "e" ]]; then micro "$customcmds"; echo "File edited, restart for the changes to take effect!"; fi
+	if [[ "$(which micro)" =~ (micro) ]] &>/dev/null; then EDTR=micro; else EDTR=nano; fi
+	if [[ $REPLY2 == "e" ]]; then $EDTR "$customcmds"; echo "File edited, restart for the changes to take effect!"; fi
 	if [[ $REPLY2 == "d" ]]; then rm -f "$customcmds" && echo "File deleted or not found!" || echo "Error ocurred!"; fi
-	echo ""
 	echo ""
 	# clear
 }
