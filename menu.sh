@@ -4,7 +4,7 @@
 # https://github.com/teou1/manjarocheatsheet
 # https://forum.manjaro.org/t/my-manjaro-cheatsheet-in-a-menu-form/145943
 # For the referenced external scripts check my other topics in the manjaro forum.
-VERSION=05.12.2026
+VERSION=05.12.2026-2
 # Changelog: see github
 #
 # NOTE: if your display language is not English, prepend every command 
@@ -80,6 +80,9 @@ OPTIONS=(
 "read ipaddress; whois \$ipaddress" "Whois (paste ip address)"
 "sudo netstat -tulpn" "List all processes, listening on a network port"
 "bmon" "Bandwidth monitor and network (error) statistics"
+"sudo iotop -o -b" "Continuously list processes with disk activity, ctrl-c to stop"
+"read process; sudo lsof -p \$process | grep -E \"REG|DIR\"" "List all open files for a given process (paste PID or TID)"
+"sudo find / -xdev -mmin -1 2>/dev/null" "List files which were edited in the last minute"
 "time echo \"scale=5000; 4*a(1)\" | bc -l > /dev/null" "A 10-20 sec. cpu benchmark using bc to calculate PI" # pamac install bc
 "watch -e -n 1 sensors" "Read sensors every second, press CTRL-C to exit"
 "stress -c 16" "Stress the CPU for thermal or throttling tests, CTRL-C stops"
